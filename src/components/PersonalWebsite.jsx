@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import HERO_IMG from '../resources/hero.jpg'
-const API_BASE = "https://backend.deveram.guru"; 
-const RESUME_URL = "/resume.pdf"; 
+const API_BASE = "https://backend.deveram.guru";
+const RESUME_URL = "/resume.pdf";
 const profile = {
   brackets: "「ANIRUDH DEVERAM」",
   tagline: "computer science & data science @ rutgers",
@@ -15,7 +15,7 @@ const profile = {
 
 const aboutBio = [
   "Anirudh Deveram finished his B.S. in Computer Science and Data Science at Rutgers in August 2026. He works mostly on backends and machine-learning services — Spring Boot on one end, PyTorch on the other — and what he cares about is getting the two to hold together: a backend that stays correct when a lot is happening at once, and a model that runs behind a real endpoint instead of sitting in a notebook.",
-  "Last summer he interned at Samsung SDSA, where he replaced a manual ticketing process with a full-stack VDI provisioning portal. Before that he was a data analytics extern at Colgate-Palmolive. In his own time he builds Spring Boot APIs and fix problems in his life; away from the screen he cooks, family recipes, mostly, and works on his car.",
+  "In summer 2025 he interned at Samsung SDSA, where he replaced a manual ticketing process with a full-stack VDI provisioning portal. Before that he was a data analytics extern at Colgate-Palmolive. In his own time he builds Spring Boot APIs and fixes problems in his life; away from the screen he cooks, family recipes, mostly, and works on his car.",
   "He's currently looking for full-time roles.",
 ];
 
@@ -26,9 +26,10 @@ const experience = [
     place: "Ridgefield Park, NJ",
     dates: "Jun 2025 – Aug 2025",
     points: [
-      "Replaced manual ticket workflows by building a full-stack VDI provisioning portal (Java, Spring Boot, React) that automated VM request, approval, and audit tracking.",
-      "Cut manual coordination by ~20 hours/week with 20+ secured REST APIs using Spring Security, JWT, and role-based access control.",
-      "Modeled the approval domain in PostgreSQL with Hibernate/JPA and automated multi-stage email notifications, backed by JUnit 5 and Mockito.",
+      "Built a VDI provisioning portal with a Spring Boot backend and React frontend, automating VM request, approval, and audit-tracking workflows that previously ran on manual tickets, saving 20 hours per week of coordination.",
+      "Developed 20+ REST APIs for authentication, user management, and request workflows, secured with Spring Security, JWT, and role-based access control.",
+      "Designed Hibernate/JPA domain models on PostgreSQL and automated email notifications across approval stages using Spring Mail and Thymeleaf.",
+      "Wrote backend unit tests with JUnit 5 and Mockito, using Claude and ChatGPT to accelerate test-case and frontend development while reviewing and refining all AI-generated code.",
     ],
   },
   {
@@ -37,8 +38,8 @@ const experience = [
     place: "Piscataway, NJ",
     dates: "Sep 2024 – Dec 2024",
     points: [
-      "Consolidated 5+ marketing and finance datasets into a unified reporting pipeline used by 3 teams for KPI tracking.",
-      "Automated recurring dashboard updates with Google Apps Script, cutting manual reporting effort by ~4 hours/week.",
+      "Consolidated 5+ marketing and finance datasets into unified Looker Studio dashboards used by 3 teams for KPI tracking and quarterly business decisions.",
+      "Automated recurring dashboard refreshes with Google Apps Script, cutting manual reporting effort by 4 hours per week.",
     ],
   },
 ];
@@ -48,43 +49,60 @@ const education = {
   degree: "B.S. Computer Science & Data Science",
   note: "Dean's List",
   place: "New Brunswick, NJ",
-  grad: "Graduated 2026",
+  grad: "Graduated Aug 2026",
 };
 
 const skills = {
-  Languages: ["Java", "Python", "SQL", "JavaScript"],
-  Backend: ["Spring Boot", "Spring Security", "FastAPI", "REST APIs", "WebSockets"],
+  Languages: ["Java", "SQL", "Python", "JavaScript"],
+  Backend: ["Spring Boot", "Spring Security", "Hibernate/JPA", "REST APIs", "JWT", "WebSockets"],
   "ML / Data": ["PyTorch", "PyTorch Geometric", "TensorFlow/Keras", "scikit-learn", "Pandas", "NumPy"],
-  Databases: ["PostgreSQL", "Redis"],
-  "Cloud / DevOps": ["AWS", "Docker", "Terraform", "GitHub Actions"],
-  "Testing & Tools": ["JUnit 5", "Mockito", "Git"],
+  Databases: ["PostgreSQL", "Redis", "Flyway"],
+  "Testing / Build": ["JUnit 5", "Mockito", "Testcontainers", "WireMock", "Maven"],
+  Tools: ["Git", "Docker", "Linux", "GitHub Actions (CI/CD)", "React"],
+  Concepts: ["Concurrency", "Transactions & Row-Level Locking", "Idempotency", "Asynchronous Job Processing", "Object-Oriented Design"],
 };
 
 const projects = [
   {
-    slug: "gnn-recommender",
-    file: "gnn-recommender.md",
-    title: "Cross-Domain GNN Recommender",
-    stack: ["Python", "PyTorch", "PyTorch Geometric", "scikit-learn"],
-    date: "Jan 2026 – May 2026",
+    slug: "ultimate-buying-machine",
+    file: "ultimate-buying-machine.md",
+    title: "Ultimate Buying Machine — Find Your Dream BMW",
+    stack: ["Spring Boot", "PostgreSQL", "Redis", "WireMock", "Testcontainers"],
+    date: "Oct 2026 – Present",
+    wip: true,
     blurb:
-      "A cross-domain recommender that transfers user taste from Movies & TV into Books via link prediction on a bipartite graph.",
+      "A used-car listing service that decodes VINs, pulls open recalls from NHTSA, and scores each deal with a transparent breakdown.",
     sections: [
-      { h: "what it is", p: ["A cross-domain recommender built in PyTorch Geometric over multi-million-row Amazon review data. It transfers user preferences from one domain (Movies & TV) into another (Books) via link prediction, so a user with no book history still gets sensible recommendations."] },
-      { h: "results", ul: ["Improved NDCG@5 by ~12% over the strongest baseline.", "Improved NDCG@5 by ~67% over a single-domain GCN.", "Benchmarked against matrix factorization, neural collaborative filtering, and single-domain GCN."] },
-      { h: "how it works", ul: ["Pandas/NumPy pipeline for k-core filtering and bipartite graph construction.", "Link-prediction objective over the user–item graph for cross-domain transfer.", "Evaluation harness comparing ranking metrics across every baseline."] },
+      { h: "what it is", p: ["A service that enriches used-car listings: it decodes each VIN and fetches open recalls from the NHTSA vPIC and recalls APIs, then scores the deal with a per-factor breakdown so you can see exactly why a listing ranks where it does."] },
+      { h: "how it works", ul: ["NHTSA clients sit behind an adapter interface, so data sources can change without touching the rest of the service.", "Enrichment runs as Redis-backed background jobs with retry, backoff, and dead-lettering, so a failing external API never blocks or loses a listing.", "Every listing keeps a full price-history log."] },
+      { h: "testing", ul: ["NHTSA clients tested against WireMock stubs.", "Full stack tested end to end with Testcontainers."] },
+    ],
+    links: [],
+  },
+  {
+    slug: "cliff",
+    file: "cliff.md",
+    title: "Cliff — A Modern Payments Ledger",
+    stack: ["Spring Boot", "PostgreSQL", "Testcontainers"],
+    date: "Oct 2026 – Present",
+    wip: true,
+    blurb: "A double-entry payments ledger built to stay correct under concurrent transfers.",
+    sections: [
+      { h: "what it is", p: ["A double-entry ledger: every transfer writes balanced debit and credit entries to an append-only table. Amounts are stored in minor units as BIGINT, and overdrafts are blocked by database CHECK constraints rather than application code."] },
+      { h: "concurrency", ul: ["Pessimistic row locking, acquired in deterministic ID order, prevents double-spends and deadlocks under concurrent load.", "Bounded retries for transient conflicts.", "Idempotency keys backed by unique constraints, so a duplicate request can't move money twice."] },
+      { h: "testing", ul: ["Testcontainers integration tests against a real PostgreSQL instance.", "Covers concurrent transfers, duplicate requests, opposing-transfer deadlock loops, and reconciling balances from entries."] },
     ],
     links: [],
   },
   {
     slug: "flightdeck",
     file: "flightdeck.md",
-    title: "FlightDeck — Coding Agent Control Plane",
+    title: "FlightDeck — Your Agents in One Plane",
     stack: ["Java 21", "Spring Boot 3.5", "PostgreSQL", "React", "Vite", "TypeScript", "WebSocket"],
-    date: "Jul 2026 – Present",
+    date: "Apr 2026 – Present",
     wip: true,
     blurb:
-      "A read-only control plane that watches the coding agents already running on your machines and puts all of them on one live board.",
+      "A control plane that watches the coding agents already running on your machines and puts all of them on one live board.",
     sections: [
       {
         h: "what it is",
@@ -116,9 +134,24 @@ const projects = [
           "TypeScript daemon with one adapter per provider — normalizes events and tool names, enriches with git/machine context, fire-and-forget.",
           "Spring Boot 3.5 / Java 21 backend: intake → model → repo → WebSocket broadcast.",
           "PostgreSQL persistence; REST + STOMP/WebSocket out to a React + Vite dashboard.",
-          "Built so that a FlightDeck outage can never break, block, or slow a real coding session.",
+          "Fail-open for observability, so a FlightDeck outage never breaks or slows a coding session; fail-closed for policy checks on pre-tool execution hooks.",
         ],
       },
+    ],
+    links: [],
+  },
+  {
+    slug: "gnn-recommender",
+    file: "gnn-recommender.md",
+    title: "Cross-Domain GNN Recommender",
+    stack: ["Python", "PyTorch", "PyTorch Geometric", "scikit-learn"],
+    date: "Jan 2026 – May 2026",
+    blurb:
+      "A cross-domain recommender that transfers user taste from Movies & TV into Books via link prediction on a bipartite graph.",
+    sections: [
+      { h: "what it is", p: ["A cross-domain recommender built in PyTorch Geometric over multi-million-row Amazon review data. It transfers user preferences from one domain (Movies & TV) into another (Books) via link prediction, so a user with no book history still gets sensible recommendations."] },
+      { h: "results", ul: ["Improved NDCG@5 by ~12% over the strongest baseline.", "Improved NDCG@5 by ~67% over a single-domain GCN.", "Benchmarked against matrix factorization, neural collaborative filtering, and single-domain GCN."] },
+      { h: "how it works", ul: ["Pandas/NumPy pipeline for k-core filtering and bipartite graph construction.", "Link-prediction objective over the user–item graph for cross-domain transfer.", "Evaluation harness comparing ranking metrics across every baseline."] },
     ],
     links: [],
   },
@@ -285,6 +318,11 @@ const CSS = `
 .aw-skills .k{font-weight:bold;font-style:italic;margin-right:8px;}
 .aw-skills .v{font-family:var(--mono);font-size:13px;color:#333;}
 
+/* recently listened (spotify) */
+.aw-recent{list-style:none;padding:0;margin:0;}
+.aw-recent li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px;}
+.aw-recent-when{color:var(--muted);font-size:14px;white-space:nowrap;}
+
 /* ---------- PROJECTS (directory listing) ---------- */
 .aw-dir{border:1px solid var(--line);background:#fff;font-family:var(--sans);}
 .aw-dir-head{padding:13px 18px;border-bottom:1px solid var(--line);
@@ -363,8 +401,12 @@ const CSS = `
 .aw-np-row{display:flex;gap:10px;align-items:center;}
 .aw-np-art{width:46px;height:46px;object-fit:cover;border:1px solid var(--line);flex:0 0 auto;}
 .aw-np-art.ph{display:flex;align-items:center;justify-content:center;background:#f2f2f2;color:#aaa;font-size:18px;}
-.aw-np-title{font-size:13px;font-weight:600;color:#111;line-height:1.25;}
-.aw-np-artist{font-size:12px;color:#666;line-height:1.25;}
+.aw-np-title{font-size:13px;font-weight:600;color:#111;line-height:1.25;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.aw-np-title a{color:inherit;text-decoration:none;}
+.aw-np-title a:hover{text-decoration:underline;}
+.aw-np-artist{font-size:12px;color:#666;line-height:1.25;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .aw-np-bar{height:2px;background:#eee;margin-top:9px;}
 .aw-np-fill{height:2px;background:#1db954;transition:width 1s linear;}
 .aw-np-idle{font-size:12px;color:#999;}
@@ -417,29 +459,59 @@ function Clock() {
   );
 }
 
+// spotify: "just now", "12m ago", "3h ago", "2d ago"
+function timeAgo(iso) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.round(hours / 24)}d ago`;
+}
+
 function NowPlaying() {
-  const [track, setTrack] = useState(null);
+  const [data, setData] = useState(null);
+  const [receivedAt, setReceivedAt] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [now, setNow] = useState(() => Date.now());
+
   useEffect(() => {
     let alive = true;
     const load = async () => {
+      if (document.hidden) return; // don't poll from background tabs
       try {
         const r = await fetch(`${API_BASE}/api/now-playing`);
+        if (!r.ok) throw new Error(String(r.status));
         const d = await r.json();
-        if (alive) setTrack(d);
+        if (alive) {
+          setData(d);
+          setReceivedAt(Date.now());
+          setNow(Date.now());
+        }
       } catch {
-        if (alive) setTrack(null);
+        // network hiccup: keep showing the last good response
       } finally {
         if (alive) setLoading(false);
       }
     };
     load();
     const id = setInterval(load, 30000);
+    document.addEventListener("visibilitychange", load);
     return () => {
       alive = false;
       clearInterval(id);
+      document.removeEventListener("visibilitychange", load);
     };
   }, []);
+
+  const live = Boolean(data && data.isPlaying && data.track);
+
+  // move the progress bar forward every second between polls
+  useEffect(() => {
+    if (!live) return undefined;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [live]);
 
   if (loading) {
     return (
@@ -458,7 +530,7 @@ function NowPlaying() {
     );
   }
 
-  if (!track || !track.isPlaying || !track.track) {
+  if (!data || !data.track) {
     return (
       <div className="aw-np">
         <div className="aw-np-head">
@@ -469,15 +541,23 @@ function NowPlaying() {
     );
   }
 
-  const { track: t, platform, progress } = track;
-  const pct = t.duration ? Math.min(100, (progress / t.duration) * 100) : 0;
+  const t = data.track;
+  const artists = (t.artists && t.artists.length > 0 && t.artists.join(", ")) || "Unknown Artist";
+  const elapsed = Math.max(0, now - receivedAt);
+  const progress = live ? Math.min(t.duration || 0, (data.progress || 0) + elapsed) : 0;
+  const pct = live && t.duration ? (progress / t.duration) * 100 : 0;
+
   return (
     <div className="aw-np">
       <div className="aw-np-head">
-        <span className="aw-np-live">
-          <span className="aw-np-dot" /> now playing
-        </span>
-        <span className="aw-np-plat">{platform}</span>
+        {live ? (
+          <span className="aw-np-live">
+            <span className="aw-np-dot" /> now playing
+          </span>
+        ) : (
+          <span>♪ last played{data.playedAt ? ` · ${timeAgo(data.playedAt)}` : ""}</span>
+        )}
+        <span className="aw-np-plat">{data.platform}</span>
       </div>
       <div className="aw-np-row">
         {t.albumArt ? (
@@ -486,15 +566,59 @@ function NowPlaying() {
           <div className="aw-np-art ph">♪</div>
         )}
         <div style={{ minWidth: 0 }}>
-          <div className="aw-np-title">{t.name}</div>
-          <div className="aw-np-artist">{(t.artists && t.artists.join(", ")) || "Unknown Artist"}</div>
+          <div className="aw-np-title">
+            {t.externalUrl ? (
+              <a href={t.externalUrl} target="_blank" rel="noreferrer">{t.name}</a>
+            ) : (
+              t.name
+            )}
+          </div>
+          <div className="aw-np-artist">{artists}</div>
         </div>
       </div>
-      {t.duration ? (
+      {live && t.duration ? (
         <div className="aw-np-bar">
           <div className="aw-np-fill" style={{ width: `${pct}%` }} />
         </div>
       ) : null}
+    </div>
+  );
+}
+
+function RecentlyPlayed() {
+  const [tracks, setTracks] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    fetch(`${API_BASE}/api/recently-played`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => {
+        if (alive && Array.isArray(d)) setTracks(d);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  if (tracks.length === 0) return null; // no empty section if spotify has nothing
+  return (
+    <div className="aw-block">
+      <h3>recently listened</h3>
+      <ul className="aw-recent">
+        {tracks.map(({ track: t, playedAt }, i) => (
+          <li key={playedAt || i}>
+            <span>
+              {t.externalUrl ? (
+                <a href={t.externalUrl} target="_blank" rel="noreferrer"><i>{t.name}</i></a>
+              ) : (
+                <i>{t.name}</i>
+              )}{" "}
+              — {(t.artists || []).join(", ")}
+            </span>
+            {playedAt && <span className="aw-recent-when">{timeAgo(playedAt)}</span>}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -651,6 +775,8 @@ function About() {
           ))}
         </ul>
       </div>
+
+      <RecentlyPlayed />
     </div>
   );
 }
