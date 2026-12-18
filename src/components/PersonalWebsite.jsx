@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import HERO_IMG from '../resources/hero.jpg'
 const API_BASE = "https://backend.deveram.guru";
 const RESUME_URL = "/resume.pdf";
+const RECENT_IN_WIDGET = 5; // how many songs the widget lists when nothing is playing
 const profile = {
   brackets: "「ANIRUDH DEVERAM」",
   tagline: "computer science & data science @ rutgers",
@@ -410,6 +411,13 @@ const CSS = `
 .aw-np-bar{height:2px;background:#eee;margin-top:9px;}
 .aw-np-fill{height:2px;background:#1db954;transition:width 1s linear;}
 .aw-np-idle{font-size:12px;color:#999;}
+.aw-np-list{list-style:none;padding:0;margin:0;}
+.aw-np-item{display:flex;gap:9px;align-items:center;padding:5px 0;text-align:left;}
+.aw-np-item + .aw-np-item{border-top:1px solid #f2f2f2;}
+.aw-np-thumb{width:32px;height:32px;object-fit:cover;border:1px solid var(--line);flex:0 0 auto;}
+.aw-np-thumb.ph{display:flex;align-items:center;justify-content:center;background:#f2f2f2;color:#aaa;font-size:13px;}
+.aw-np-meta{min-width:0;flex:1;}
+.aw-np-when{font-size:11px;color:#999;white-space:nowrap;flex:0 0 auto;}
 .aw-skel{background:#eee;animation:awpulse 1.4s ease-in-out infinite;border-radius:2px;}
 @keyframes awpulse{50%{opacity:.45;}}
 
@@ -471,6 +479,7 @@ function timeAgo(iso) {
 
 function NowPlaying() {
   const [data, setData] = useState(null);
+  const [recent, setRecent] = useState([]);
   const [receivedAt, setReceivedAt] = useState(0);
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState(() => Date.now());
@@ -483,13 +492,29 @@ function NowPlaying() {
         const r = await fetch(`${API_BASE}/api/now-playing`);
         if (!r.ok) throw new Error(String(r.status));
         const d = await r.json();
+
+        // only fetch the history when nothing is playing
+        let list = null;
+        if (!d.isPlaying) {
+          try {
+            const rr = await fetch(`${API_BASE}/api/recently-played`);
+            if (rr.ok) {
+              const j = await rr.json();
+              if (Array.isArray(j)) list = j;
+            }
+          } catch (err) {
+            console.error("recently-played fetch failed:", err);
+          }
+        }
+
         if (alive) {
           setData(d);
+          if (list) setRecent(list); // keep the last good list if a fetch fails
           setReceivedAt(Date.now());
           setNow(Date.now());
         }
-      } catch {
-        // network hiccup: keep showing the last good response
+      } catch (err) {
+        console.error("now-playing fetch failed:", err);
       } finally {
         if (alive) setLoading(false);
       }
@@ -530,33 +555,66 @@ function NowPlaying() {
     );
   }
 
-  if (!data || !data.track) {
+  // ---- nothing playing: list recent songs ----
+  if (!live) {
+    const items =
+      recent.length > 0
+        ? recent.slice(0, RECENT_IN_WIDGET)
+        : data && data.track
+        ? [{ track: data.track, playedAt: data.playedAt }]
+        : [];
+
     return (
       <div className="aw-np">
         <div className="aw-np-head">
-          <span>♪ now playing</span>
+          <span>♪ recently played</span>
+          {data && data.platform && <span className="aw-np-plat">{data.platform}</span>}
         </div>
-        <div className="aw-np-idle">not playing — check back later</div>
+        {items.length === 0 ? (
+          <div className="aw-np-idle">not playing — check back later</div>
+        ) : (
+          <ul className="aw-np-list">
+            {items.map(({ track: t, playedAt }, i) => (
+              <li className="aw-np-item" key={playedAt || i}>
+                {t.albumArt ? (
+                  <img className="aw-np-thumb" src={t.albumArt} alt="" />
+                ) : (
+                  <div className="aw-np-thumb ph">♪</div>
+                )}
+                <div className="aw-np-meta">
+                  <div className="aw-np-title">
+                    {t.externalUrl ? (
+                      <a href={t.externalUrl} target="_blank" rel="noreferrer">{t.name}</a>
+                    ) : (
+                      t.name
+                    )}
+                  </div>
+                  <div className="aw-np-artist">
+                    {(t.artists && t.artists.join(", ")) || "Unknown Artist"}
+                  </div>
+                </div>
+                {playedAt && <span className="aw-np-when">{timeAgo(playedAt)}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     );
   }
 
+  // ---- currently playing ----
   const t = data.track;
   const artists = (t.artists && t.artists.length > 0 && t.artists.join(", ")) || "Unknown Artist";
   const elapsed = Math.max(0, now - receivedAt);
-  const progress = live ? Math.min(t.duration || 0, (data.progress || 0) + elapsed) : 0;
-  const pct = live && t.duration ? (progress / t.duration) * 100 : 0;
+  const progress = Math.min(t.duration || 0, (data.progress || 0) + elapsed);
+  const pct = t.duration ? (progress / t.duration) * 100 : 0;
 
   return (
     <div className="aw-np">
       <div className="aw-np-head">
-        {live ? (
-          <span className="aw-np-live">
-            <span className="aw-np-dot" /> now playing
-          </span>
-        ) : (
-          <span>♪ last played{data.playedAt ? ` · ${timeAgo(data.playedAt)}` : ""}</span>
-        )}
+        <span className="aw-np-live">
+          <span className="aw-np-dot" /> now playing
+        </span>
         <span className="aw-np-plat">{data.platform}</span>
       </div>
       <div className="aw-np-row">
@@ -576,7 +634,7 @@ function NowPlaying() {
           <div className="aw-np-artist">{artists}</div>
         </div>
       </div>
-      {live && t.duration ? (
+      {t.duration ? (
         <div className="aw-np-bar">
           <div className="aw-np-fill" style={{ width: `${pct}%` }} />
         </div>
@@ -594,7 +652,7 @@ function RecentlyPlayed() {
       .then((d) => {
         if (alive && Array.isArray(d)) setTracks(d);
       })
-      .catch(() => {});
+      .catch((err) => console.error("recently-played fetch failed:", err));
     return () => {
       alive = false;
     };
