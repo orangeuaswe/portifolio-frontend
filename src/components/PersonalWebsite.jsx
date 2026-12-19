@@ -30,7 +30,7 @@ const experience = [
       "Built a VDI provisioning portal with a Spring Boot backend and React frontend, automating VM request, approval, and audit-tracking workflows that previously ran on manual tickets, saving 20 hours per week of coordination.",
       "Developed 20+ REST APIs for authentication, user management, and request workflows, secured with Spring Security, JWT, and role-based access control.",
       "Designed Hibernate/JPA domain models on PostgreSQL and automated email notifications across approval stages using Spring Mail and Thymeleaf.",
-      "Wrote backend unit tests with JUnit 5 and Mockito, using Claude and ChatGPT to accelerate test-case and frontend development while reviewing and refining all AI-generated code.",
+      "Wrote backend unit tests with JUnit 5 and Mockito, using Claude Opus 4 and GPT-4o to accelerate test-case and frontend development while reviewing and refining all AI-generated code.",
     ],
   },
   {
@@ -40,7 +40,7 @@ const experience = [
     dates: "Sep 2024 – Dec 2024",
     points: [
       "Consolidated 5+ marketing and finance datasets into unified Looker Studio dashboards used by 3 teams for KPI tracking and quarterly business decisions.",
-      "Automated recurring dashboard refreshes with Google Apps Script, cutting manual reporting effort by 4 hours per week.",
+      "Automated recurring dashboard refreshes with Google Apps Script, cutting manual reporting by 4 hours per week.",
     ],
   },
 ];
@@ -55,12 +55,13 @@ const education = {
 
 const skills = {
   Languages: ["Java", "SQL", "Python", "JavaScript"],
-  Backend: ["Spring Boot", "Spring Security", "Hibernate/JPA", "REST APIs", "JWT", "WebSockets"],
-  "ML / Data": ["PyTorch", "PyTorch Geometric", "TensorFlow/Keras", "scikit-learn", "Pandas", "NumPy"],
+  "Frameworks & APIs": ["Spring Boot", "Spring Security", "Hibernate/JPA", "React", "REST", "WebSockets", "JWT"],
   Databases: ["PostgreSQL", "Redis", "Flyway"],
-  "Testing / Build": ["JUnit 5", "Mockito", "Testcontainers", "WireMock", "Maven"],
-  Tools: ["Git", "Docker", "Linux", "GitHub Actions (CI/CD)", "React"],
-  Concepts: ["Concurrency", "Transactions & Row-Level Locking", "Idempotency", "Asynchronous Job Processing", "Object-Oriented Design"],
+  "Testing & Build": ["JUnit 5", "Mockito", "Testcontainers", "WireMock", "Maven"],
+  DevOps: ["Git", "Docker", "Linux", "GitHub Actions (CI/CD)"],
+  "AI Tools": ["Claude Code", "OpenAI Codex", "Claude Opus", "GPT-6 Astra", "Gemini"],
+  "ML / Data": ["PyTorch", "PyTorch Geometric", "TensorFlow/Keras", "scikit-learn", "Pandas", "NumPy"],
+  Concepts: ["Concurrency", "Transactions & Row-Level Locking", "Idempotency", "Async Jobs", "Object-Oriented Design"],
 };
 
 const projects = [
